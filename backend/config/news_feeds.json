@@ -1,34 +1,44 @@
 {
   "feeds": [
     {
-      "name": "Reuters",
-      "url": "https://www.reutersagency.com/feed/?best-topics=world",
-      "weight": 5
+      "name": "BBC World",
+      "url": "http://feeds.bbci.co.uk/news/world/rss.xml",
+      "weight": 4
     },
     {
-      "name": "AP News",
-      "url": "https://rsshub.app/apnews/topics/world-news",
-      "weight": 5
-    },
-    {
-      "name": "NPR",
+      "name": "NPR World",
       "url": "https://feeds.npr.org/1004/rss.xml",
       "weight": 4
     },
     {
-      "name": "BBC",
-      "url": "http://feeds.bbci.co.uk/news/world/rss.xml",
+      "name": "Al Jazeera",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "weight": 4
+    },
+    {
+      "name": "NYT World",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
       "weight": 3
     },
     {
-      "name": "AlJazeera",
-      "url": "https://www.aljazeera.com/xml/rss/all.xml",
-      "weight": 2
+      "name": "Reuters",
+      "url": "https://feeds.feedburner.com/reuters/worldNews",
+      "weight": 5
     },
     {
-      "name": "NYT",
-      "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
-      "weight": 1
+      "name": "Guardian World",
+      "url": "https://www.theguardian.com/world/rss",
+      "weight": 3
+    },
+    {
+      "name": "DW World",
+      "url": "https://rss.dw.com/xml/rss-en-world",
+      "weight": 3
+    },
+    {
+      "name": "France 24",
+      "url": "https://www.france24.com/en/rss",
+      "weight": 3
     },
     {
       "name": "GDACS",
@@ -46,8 +56,18 @@
       "weight": 4
     },
     {
-      "name": "Guardian",
-      "url": "https://www.theguardian.com/world/rss",
+      "name": "Defense News",
+      "url": "https://www.defensenews.com/arc/outboundfeeds/rss/",
+      "weight": 3
+    },
+    {
+      "name": "The Intercept",
+      "url": "https://theintercept.com/feed/?rss",
+      "weight": 3
+    },
+    {
+      "name": "The Diplomat",
+      "url": "https://thediplomat.com/feed/",
       "weight": 3
     },
     {
@@ -66,24 +86,14 @@
       "weight": 3
     },
     {
-      "name": "Mercopress",
-      "url": "https://en.mercopress.com/rss/",
-      "weight": 3
-    },
-    {
       "name": "SCMP",
       "url": "https://www.scmp.com/rss/91/feed",
-      "weight": 4
-    },
-    {
-      "name": "The Diplomat",
-      "url": "https://thediplomat.com/feed/",
-      "weight": 4
+      "weight": 3
     },
     {
       "name": "Yonhap",
       "url": "https://en.yna.co.kr/RSS/news.xml",
-      "weight": 4
+      "weight": 3
     },
     {
       "name": "Asia Times",
@@ -91,14 +101,49 @@
       "weight": 3
     },
     {
-      "name": "Defense News",
-      "url": "https://www.defensenews.com/arc/outboundfeeds/rss/",
-      "weight": 3
-    },
-    {
       "name": "Japan Times",
       "url": "https://www.japantimes.co.jp/feed/",
       "weight": 3
+    },
+    {
+      "name": "Mercopress",
+      "url": "https://en.mercopress.com/rss/",
+      "weight": 3
+    },
+    {
+      "name": "Mail & Guardian Africa",
+      "url": "https://mg.co.za/feed/",
+      "weight": 3
+    },
+    {
+      "name": "African Arguments",
+      "url": "https://africanarguments.org/feed/",
+      "weight": 3
+    },
+    {
+      "name": "Nation Africa Kenya",
+      "url": "https://nation.africa/kenya/rss.xml",
+      "weight": 5
+    },
+    {
+      "name": "Capital FM Kenya",
+      "url": "https://www.capitalfm.co.ke/news/feed/",
+      "weight": 5
+    },
+    {
+      "name": "KBC Kenya",
+      "url": "https://www.kbc.co.ke/feed/",
+      "weight": 5
+    },
+    {
+      "name": "Kenyans.co.ke",
+      "url": "https://www.kenyans.co.ke/feeds/news",
+      "weight": 4
+    },
+    {
+      "name": "KNA Kenya",
+      "url": "https://www.kenyanews.go.ke/feed/",
+      "weight": 4
     }
   ]
 }
