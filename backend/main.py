@@ -1297,9 +1297,21 @@ def _build_cors_origins():
     origins = [
         "http://localhost:3000",
         "http://127.0.0.1:3000",
+        "http://localhost:5000",
+        "http://127.0.0.1:5000",
         "http://localhost:8000",
         "http://127.0.0.1:8000",
     ]
+    # Allow Replit proxied domains (*.replit.dev, *.repl.co, *.replit.app)
+    replit_dev = os.environ.get("REPLIT_DEV_DOMAIN", "")
+    if replit_dev:
+        origins.append(f"https://{replit_dev}")
+    replit_domains = os.environ.get("REPLIT_DOMAINS", "")
+    if replit_domains:
+        for d in replit_domains.split(","):
+            d = d.strip()
+            if d:
+                origins.append(f"https://{d}")
     # Add this machine's LAN IPs (covers common home/office setups)
     try:
         hostname = socket.gethostname()
