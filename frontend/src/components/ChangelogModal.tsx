@@ -24,7 +24,7 @@ const HEADLINE_FEATURE = {
   title: 'InfoNet Experimental Testnet is Live',
   subtitle: 'The first decentralized intelligence mesh built directly into an OSINT platform. This is an experimental testnet — NOT a privacy tool.',
   details: [
-    'A global, obfuscated message relay running inside ShadowBroker. Anyone with the dashboard can transmit and receive on the InfoNet — no accounts, no signup, no identity required.',
+    'A global, obfuscated message relay running inside OPENDELTA. Anyone with the dashboard can transmit and receive on the InfoNet — no accounts, no signup, no identity required.',
     'Messages pass through a Wormhole relay layer with gate personas, canonical payload signing, and message obfuscation. Transport is obfuscated to a degree, but this is NOT private communication. Do not transmit anything you would not say in public. End-to-end encryption is being developed but is not yet implemented.',
     'Dead Drop inbox for peer-to-peer message exchange. Mesh Terminal CLI for power users. Gate persona system for pseudonymous identity. Double-ratchet DM scaffolding in progress.',
     'Nothing like this has existed in an OSINT tool before. This is an open experiment — jump on the testnet, explore the protocol, and help shape what decentralized intelligence looks like.',
@@ -48,7 +48,7 @@ const NEW_FEATURES = [
   {
     icon: <Search size={18} className="text-green-400" />,
     title: 'Shodan Device Search',
-    desc: 'Query Shodan directly from ShadowBroker. Search internet-connected devices by keyword, CVE, or port — results plotted as a live overlay on the map with configurable marker style.',
+    desc: 'Query Shodan directly from OPENDELTA. Search internet-connected devices by keyword, CVE, or port — results plotted as a live overlay on the map with configurable marker style.',
     color: 'green',
   },
   {

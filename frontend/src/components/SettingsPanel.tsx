@@ -1139,13 +1139,13 @@ const SettingsPanel = React.memo(function SettingsPanel({
                       </span>
                     </div>
                     <button
-	                      onClick={() => {
-	                        const next = !sessionMode;
-	                        setSessionMode(next);
-	                        setSessionModePreference(next);
-	                        migratePrivacySensitiveBrowserState();
-	                        if (next) clearSessionIdentity();
-	                      }}
+                              onClick={() => {
+                                const next = !sessionMode;
+                                setSessionMode(next);
+                                setSessionModePreference(next);
+                                migratePrivacySensitiveBrowserState();
+                                if (next) clearSessionIdentity();
+                              }}
                       className={`px-2 py-1 border text-[13px] font-mono tracking-widest transition-colors ${sessionMode ? 'border-green-500/40 text-green-400 bg-green-950/20' : 'border-[var(--border-primary)] text-[var(--text-muted)] hover:text-[var(--text-secondary)]'}`}
                     >
                       {sessionMode ? 'ON' : 'OFF'}
@@ -1875,7 +1875,7 @@ function SentinelTab() {
                 {' '}&rarr; <span className="text-white">User Settings</span>
                 {' '}&rarr; <span className="text-white">OAuth clients</span> tab &rarr;{' '}
                 click <span className="text-cyan-400">&quot;+ Create new&quot;</span>.
-                Give it any name (e.g. &quot;ShadowBroker&quot;). Copy the{' '}
+                Give it any name (e.g. &quot;OPENDELTA&quot;). Copy the{' '}
                 <span className="text-white">Client ID</span> and{' '}
                 <span className="text-white">Client Secret</span> it shows you.
               </p>
@@ -1977,7 +1977,7 @@ function SentinelTab() {
 
         <div className="mt-2 p-2 border border-[var(--border-primary)]/40 bg-[var(--bg-primary)]/30">
           <p className="text-[13px] text-[var(--text-muted)] font-mono leading-relaxed">
-            Credentials stay in browser-only storage and never touch ShadowBroker servers.
+            Credentials stay in browser-only storage and never touch OPENDELTA servers.
             {storageMode === 'session'
               ? ' Current privacy mode keeps them in session storage only.'
               : ' Current privacy mode keeps them in local storage for persistence.'}

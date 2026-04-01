@@ -4,8 +4,8 @@ import { ThemeProvider } from '@/lib/ThemeContext';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'WORLDVIEW // ORBITAL TRACKING',
-  description: 'Advanced Geopolitical Risk Dashboard',
+  title: 'OPENDELTA // PUBLIC DATA TRANSPARENCY PLATFORM',
+  description: 'Open-Source Intelligence Platform for Public Data Transparency — All data is publicly available OSINT.',
 };
 
 export default function RootLayout({

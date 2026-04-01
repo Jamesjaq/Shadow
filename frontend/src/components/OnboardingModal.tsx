@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, Key, Shield, Radar, Globe, Satellite, Ship, Radio } from 'lucide-react';
 
-const STORAGE_KEY = 'shadowbroker_onboarding_complete';
+const STORAGE_KEY = 'opendelta_onboarding_complete';
 
 const API_GUIDES = [
   {
@@ -105,10 +105,10 @@ const OnboardingModal = React.memo(function OnboardingModal({
                 </div>
                 <div>
                   <h2 className="text-sm font-bold tracking-[0.2em] text-[var(--text-primary)] font-mono">
-                    MISSION BRIEFING
+                    WELCOME TO OPENDELTA
                   </h2>
                   <span className="text-[13px] text-[var(--text-muted)] font-mono tracking-widest">
-                    FIRST-TIME SETUP
+                    PUBLIC DATA TRANSPARENCY PLATFORM
                   </span>
                 </div>
               </div>
@@ -143,13 +143,34 @@ const OnboardingModal = React.memo(function OnboardingModal({
             {step === 0 && (
               <div className="space-y-4">
                 <div className="text-center py-4">
-                  <div className="text-lg font-bold tracking-[0.3em] text-[var(--text-primary)] font-mono mb-2">
-                    S H A D O W <span className="text-cyan-400">B R O K E R</span>
+                  <div className="text-lg font-bold tracking-[0.3em] text-[var(--text-primary)] font-mono mb-1">
+                    O P E N <span className="text-cyan-400">D E L T A</span>
+                  </div>
+                  <div className="text-[10px] text-amber-400/80 font-mono tracking-widest mb-3">
+                    PUBLIC DATA TRANSPARENCY PLATFORM
                   </div>
                   <p className="text-[11px] text-[var(--text-secondary)] font-mono leading-relaxed max-w-md mx-auto">
                     Real-time OSINT dashboard aggregating 12+ live intelligence sources. Flights,
                     ships, satellites, earthquakes, conflicts, and more — all on one map.
                   </p>
+                </div>
+
+                <div className="bg-amber-950/25 border border-amber-500/30 p-4">
+                  <div className="flex items-start gap-2">
+                    <Shield size={14} className="text-amber-400 mt-0.5 flex-shrink-0" />
+                    <div className="space-y-1.5">
+                      <p className="text-[11px] text-amber-300 font-mono font-bold tracking-widest">
+                        DISCLAIMER — PLEASE READ
+                      </p>
+                      <ul className="text-[10px] text-[var(--text-secondary)] font-mono leading-relaxed space-y-1">
+                        <li>· All data displayed is <span className="text-cyan-400">publicly available open-source intelligence (OSINT)</span>.</li>
+                        <li>· This tool is built for <span className="text-cyan-400">transparency, research, and press freedom</span> only.</li>
+                        <li>· No illegal content is included. All sources are public third-party providers.</li>
+                        <li>· To request removal of a source, contact the <span className="text-amber-400">original data provider</span> directly.</li>
+                        <li>· The maintainer is <span className="text-red-400">not responsible</span> for the accuracy of third-party data.</li>
+                      </ul>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="bg-yellow-950/20 border border-yellow-500/20 p-4">

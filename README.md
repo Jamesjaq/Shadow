@@ -1,803 +1,163 @@
-<h1 align="center">🛰️ S H A D O W B R O K E R</h1>
-<p align="center"><strong>Global Threat Intercept — Real-Time Geospatial Intelligence Platform</strong></p>
+# OPENDELTA — Public Data Transparency Platform
 
-
----
-
-
-
-
-![ShadowBroker](/uploads/46f99d19fa141a2efba37feee9de8aab/Title.jpg)
-
-
-
-
-
-**ShadowBroker** is a real-time, multi-domain OSINT dashboard that fuses 60+ live intelligence feeds into a single dark-ops map interface. Aircraft, ships, satellites, conflict zones, CCTV networks, GPS jamming, internet-connected devices, police scanners, mesh radio nodes, and breaking geopolitical events — all updating in real time on one screen.
-
-Built with **Next.js**, **MapLibre GL**, **FastAPI**, and **Python**. 35+ toggleable data layers. Right-click any point on Earth for a country dossier, head-of-state lookup, and the latest Sentinel-2 satellite photo. No user data is collected or transmitted — the dashboard runs entirely in your browser against a self-hosted backend.
-
-Designed for analysts, researchers, radio operators, and anyone who wants to see what the world looks like when every public signal is on the same map.
-
-
-## Why This Exists
-
-A surprising amount of global telemetry is already public — aircraft ADS-B broadcasts, maritime AIS signals, satellite orbital data, earthquake sensors, mesh radio networks, police scanner feeds, environmental monitoring stations, internet infrastructure telemetry, and more. This data is scattered across dozens of tools and APIs. ShadowBroker combines all of it into a single interface.
-
-The project does not introduce new surveillance capabilities — it aggregates and visualizes existing public datasets. It is fully open-source so anyone can audit exactly what data is accessed and how. No user data is collected or transmitted — everything runs locally against a self-hosted backend. No telemetry, no analytics, no accounts.
-
-### Shodan Connector
-
-ShadowBroker includes an optional Shodan connector for operator-supplied API access. Shodan results are fetched with your own `SHODAN_API_KEY`, rendered as a local investigative overlay (not merged into core feeds), and remain subject to Shodan’s terms of service.
+**OPENDELTA** is a real-time, open-source intelligence (OSINT) dashboard aggregating 12+ live public data sources onto a single interactive map. Track aircraft, ships, satellites, earthquakes, global conflicts, radio signals, weather, and more — all from publicly available feeds.
 
 ---
 
-## Interesting Use Cases
+## ⚠️ DISCLAIMER
 
-* **Transmit on the InfoNet testnet** — the first decentralized intelligence mesh built into an OSINT tool. Obfuscated messaging with gate personas, Dead Drop peer-to-peer exchange, and a built-in terminal CLI. No accounts, no signup. Privacy is not guaranteed yet — this is an experimental testnet — but the protocol is live and being hardened.
-* **Track Air Force One**, the private jets of billionaires and dictators, and every military tanker, ISR, and fighter broadcasting ADS-B — with automatic holding pattern detection when aircraft start circling
-* **Estimate where US aircraft carriers are** using automated GDELT news scraping — no other open tool does this
-* **Search internet-connected devices worldwide** via Shodan — cameras, SCADA systems, databases — plotted as a live overlay on the map
-* **Right-click anywhere on Earth** for a country dossier (head of state, population, languages), Wikipedia summary, and the latest Sentinel-2 satellite photo at 10m resolution
-* **Click a KiwiSDR node** and tune into live shortwave radio directly in the dashboard. Click a police scanner feed and eavesdrop in one click.
-* **Watch 11,000+ CCTV cameras** across 6 countries — London, NYC, California, Spain, Singapore, and more — streaming live on the map
-* **See GPS jamming zones** in real time — derived from NAC-P degradation analysis of aircraft transponder data
-* **Monitor satellites overhead** color-coded by mission type — military recon, SIGINT, SAR, early warning, space stations — with SatNOGS and TinyGS ground station networks
-* **Track naval traffic** including 25,000+ AIS vessels, fishing activity via Global Fishing Watch, and billionaire superyachts
-* **Follow earthquakes, volcanic eruptions, active wildfires** (NASA FIRMS), severe weather alerts, and air quality readings worldwide
-* **Map military bases, 35,000+ power plants**, 2,000+ data centers, and internet outage regions — cross-referenced automatically
-* **Connect to Meshtastic mesh radio nodes** and APRS amateur radio networks — visible on the map and integrated into Mesh Chat
-* **Switch visual modes** — DEFAULT, SATELLITE, FLIR (thermal), NVG (night vision), CRT (retro terminal) — via the STYLE button
-* **Track trains** across the US (Amtrak) and Europe (DigiTraffic) in real time
-
----
-
-## ⚡ Quick Start (Docker)
-
-```bash
-git clone https://gitlab.com/bigbodycobain/Shadowbroker.git
-cd Shadowbroker
-docker compose pull
-docker compose up -d
-```
-
-Open `http://localhost:3000` to view the dashboard! *(Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/) or Docker Engine)*
-
-> **Podman users:** Replace `docker compose` with `podman compose`, or use the `compose.sh` wrapper which auto-detects your engine. Force Podman with `./compose.sh --engine podman up -d`.
-
----
-
-##  🔄 **How to Update**
-
-ShadowBroker uses pre-built Docker images — no local building required. Updating takes seconds:
-
-```bash
-docker compose pull
-docker compose up -d
-```
-
-That's it. `pull` grabs the latest images, `up -d` restarts the containers.
-
-> **Coming from an older version?** Pull the latest repo code first, then pull images:
+> **All data displayed by OPENDELTA is publicly available open-source intelligence (OSINT).**
 >
-> ```bash
-> git pull origin main
-> docker compose down
-> docker compose pull
-> docker compose up -d
-> ```
-
-### ⚠️ **Stuck on the old version?**
-
-**If `git pull` fails or `docker compose up` keeps building from source instead of pulling images**, your clone predates a March 2026 repository migration that rewrote commit history. A normal `git pull` cannot fix this. Run:
-
-```bash
-# Back up any local config you want to keep (.env, etc.)
-cd ..
-rm -rf Shadowbroker
-git clone https://gitlab.com/bigbodycobain/Shadowbroker.git
-cd Shadowbroker
-docker compose pull
-docker compose up -d
-```
-
-**How to tell if you're affected:** If `docker compose up` shows `RUN apt-get`, `RUN npm ci`, or `RUN pip install` — it's building from source instead of pulling pre-built images. You need a fresh clone.
-
-**Other troubleshooting:**
-
-* **Force re-pull:** `docker compose pull --no-cache`
-* **Prune old images:** `docker image prune -f`
-* **Check logs:** `docker compose logs -f backend`
+> - This platform is built **for transparency, research, journalism, and press freedom only**.
+> - No illegal content is included. Every data source is a public third-party provider.
+> - To request removal of a specific data source, contact the **original data provider** directly — OPENDELTA does not control upstream data.
+> - The maintainer accepts **no responsibility** for the accuracy, completeness, or timeliness of any third-party data displayed.
+> - This is **not a surveillance tool**. No individual tracking or PII collection takes place.
+> - Use responsibly and in accordance with the laws of your jurisdiction.
 
 ---
 
-### **☸️ Kubernetes / Helm (Advanced)**
+## Credits & Attribution
 
-For high-availability deployments or home-lab clusters, ShadowBroker supports deployment via **Helm**. This chart is based on the `bjw-s-labs` template and provides a robust, modular setup for both the backend and frontend.
+OPENDELTA is a fork and Replit deployment of **ShadowBroker**, originally developed by **[@bigbodycobain](https://gitlab.com/bigbodycobain)** on GitLab.
 
-**1. Add the Repository:**
-```bash
-helm repo add bjw-s-labs https://bjw-s-labs.github.io/helm-charts/
-helm repo update
-```
+All core architecture, data integrations, InfoNet decentralized mesh protocol, and platform design credit goes to the original developer. This fork renames and redeploys the project under the OPENDELTA identity as a public transparency initiative.
 
-**2. Install the Chart:**
-```bash
-# Install from the local helm/chart directory
-helm install shadowbroker ./helm/chart --create-namespace --namespace shadowbroker
-```
+**Original project:** [gitlab.com/bigbodycobain/shadowbroker](https://gitlab.com/bigbodycobain)
 
-**3. Key Features:**
-*   **Modular Architecture:** Individually scale the intelligence backend and the HUD frontend.
-*   **Security Context:** Runs with restricted UIDs (1001) for container hardening.
-*   **Ingress Ready:** Compatible with Traefik, Cert-Manager, and Gateway API for secure, external access to your intelligence node.
-
-*Special thanks to [@chr0n1x](https://github.com/chr0n1x) for contributing the initial Kubernetes architecture.*
+**Maintainer contact:** jimmysipenji@gmail.com
 
 ---
 
-## Experimental Testnet — No Privacy Guarantee
+## Features
 
-ShadowBroker v0.9.6 introduces **InfoNet**, a decentralized intelligence mesh with obfuscated messaging. This is an **experimental testnet** — not a private messenger.
-
-| Channel | Privacy Status | Details |
+| Layer | Source | Notes |
 |---|---|---|
-| **Meshtastic / APRS** | **PUBLIC** | RF radio transmissions are public and interceptable by design. |
-| **InfoNet Gate Chat** | **OBFUSCATED** | Messages are obfuscated with gate personas and canonical payload signing, but NOT end-to-end encrypted. Metadata is not hidden. |
-| **Dead Drop DMs** | **STRONGEST CURRENT LANE** | Token-based epoch mailbox with SAS word verification. Strongest lane in this build, but not yet confidently private. |
-
-**Do not transmit anything sensitive on any channel.** Treat all lanes as open and public for now. E2E encryption and deeper native/Tauri hardening are the next milestones. If you fork this project, keep these labels intact and do not make stronger privacy claims than the implementation supports.
-
----
-
-
-## ✨ Features
-
-### 🧅 InfoNet — Decentralized Intelligence Mesh (NEW in v0.9.6)
-
-The first decentralized intelligence communication layer built directly into an OSINT platform. No accounts, no signup, no identity required. Nothing like this has existed in an OSINT tool before.
-
-* **InfoNet Experimental Testnet** — A global, obfuscated message relay. Anyone running ShadowBroker can transmit and receive on the InfoNet. Messages pass through a Wormhole relay layer with gate personas, Ed25519 canonical payload signing, and transport obfuscation.
-* **Mesh Chat Panel** — Three-tab interface:
-  * **INFONET** — Gate chat with obfuscated transport (experimental — not yet E2E encrypted)
-  * **MESH** — Meshtastic radio integration (default tab on startup)
-  * **DEAD DROP** — Peer-to-peer message exchange with token-based epoch mailboxes (strongest current lane)
-* **Gate Persona System** — Pseudonymous identities with Ed25519 signing keys, prekey bundles, SAS word contact verification, and abuse reporting
-* **Mesh Terminal** — Built-in CLI: `send`, `dm`, market commands, gate state inspection. Draggable panel, minimizes to the top bar. Type `help` to see all commands.
-* **Crypto Stack** — Ed25519 signing, X25519 Diffie-Hellman, AESGCM encryption with HKDF key derivation, hash chain commitment system. Double-ratchet DM scaffolding in progress.
-
-> **Experimental Testnet — No Privacy Guarantee:** InfoNet messages are obfuscated but NOT end-to-end encrypted. The Mesh network (Meshtastic/APRS) is NOT private — radio transmissions are inherently public. Do not send anything sensitive on any channel. E2E encryption is being developed but is not yet implemented. Treat all channels as open and public for now.
-
-### 🔍 Shodan Device Search (NEW in v0.9.6)
-
-* **Internet Device Search** — Query Shodan directly from ShadowBroker. Search by keyword, CVE, port, or service — results plotted as a live overlay on the map
-* **Configurable Markers** — Shape, color, and size customization for Shodan results
-* **Operator-Supplied API** — Uses your own `SHODAN_API_KEY`; results rendered as a local investigative overlay
-
-### 🛩️ Aviation Tracking
-
-* **Commercial Flights** — Real-time positions via OpenSky Network (~5,000+ aircraft)
-* **Private Aircraft** — Light GA, turboprops, bizjets tracked separately
-* **Private Jets** — High-net-worth individual aircraft with owner identification
-* **Military Flights** — Tankers, ISR, fighters, transports via adsb.lol military endpoint
-* **Flight Trail Accumulation** — Persistent breadcrumb trails for all tracked aircraft
-* **Holding Pattern Detection** — Automatically flags aircraft circling (>300° total turn)
-* **Aircraft Classification** — Shape-accurate SVG icons: airliners, turboprops, bizjets, helicopters
-* **Grounded Detection** — Aircraft below 100ft AGL rendered with grey icons
-
-### 🚢 Maritime Tracking
-
-* **AIS Vessel Stream** — 25,000+ vessels via aisstream.io WebSocket (real-time)
-* **Ship Classification** — Cargo, tanker, passenger, yacht, military vessel types with color-coded icons
-* **Carrier Strike Group Tracker** — All 11 active US Navy aircraft carriers with OSINT-estimated positions. No other open tool does this.
-  * Automated GDELT news scraping parses carrier movement reporting to estimate positions
-  * 50+ geographic region-to-coordinate mappings (e.g. "Eastern Mediterranean" → lat/lng)
-  * Disk-cached positions, auto-refreshes at 00:00 & 12:00 UTC
-* **Cruise & Passenger Ships** — Dedicated layer for cruise liners and ferries
-* **Fishing Activity** — Global Fishing Watch vessel events (NEW)
-* **Clustered Display** — Ships cluster at low zoom with count labels, decluster on zoom-in
-
-### 🚆 Rail Tracking (NEW in v0.9.6)
-
-* **Amtrak Trains** — Real-time positions of Amtrak trains across the US with speed, heading, route, and status
-* **European Rail** — DigiTraffic integration for European train positions
-
-### 🛰️ Space & Satellites
-
-* **Orbital Tracking** — Real-time satellite positions via CelesTrak TLE data + SGP4 propagation (2,000+ active satellites, no API key required)
-* **Mission-Type Classification** — Color-coded by mission: military recon (red), SAR (cyan), SIGINT (white), navigation (blue), early warning (magenta), commercial imaging (green), space station (gold)
-* **SatNOGS Ground Stations** — Amateur satellite ground station network with live observation data (NEW)
-* **TinyGS LoRa Satellites** — LoRa satellite constellation tracking (NEW)
-
-### 🌍 Geopolitics & Conflict
-
-* **Global Incidents** — GDELT-powered conflict event aggregation (last 8 hours, ~1,000 events)
-* **Ukraine Frontline** — Live warfront GeoJSON from DeepState Map
-* **Ukraine Air Alerts** — Real-time regional air raid alerts (NEW)
-* **SIGINT/RISINT News Feed** — Real-time RSS aggregation from multiple intelligence-focused sources with user-customizable feeds (up to 20 sources, configurable priority weights 1-5)
-* **Region Dossier** — Right-click anywhere on Earth for an instant intelligence briefing:
-  * Country profile (population, capital, languages, currencies, area)
-  * Current head of state & government type (live Wikidata SPARQL query)
-  * Local Wikipedia summary with thumbnail
-  * Latest Sentinel-2 satellite photo with capture date and cloud cover (10m resolution)
-
-### 🛰️ Satellite Imagery
-
-* **NASA GIBS (MODIS Terra)** — Daily true-color satellite imagery overlay with 30-day time slider, play/pause animation, and opacity control (~250m/pixel)
-* **High-Res Satellite (Esri)** — Sub-meter resolution imagery via Esri World Imagery — zoom into buildings and terrain detail (zoom 18+)
-* **Sentinel-2 Intel Card** — Right-click anywhere on the map for a floating intel card showing the latest Sentinel-2 satellite photo with capture date, cloud cover %, and clickable full-resolution image (10m resolution, updated every ~5 days)
-* **Sentinel Hub Process API** — Copernicus CDSE satellite imagery with OAuth2 token flow (NEW)
-* **VIIRS Nightlights** — Night-time light change detection overlay (NEW)
-* **5 Visual Modes** — Toggle the entire map aesthetic via the STYLE button:
-  * **DEFAULT** — Dark CARTO basemap
-  * **SATELLITE** — Sub-meter Esri World Imagery
-  * **FLIR** — Thermal imaging aesthetic (inverted greyscale)
-  * **NVG** — Night vision green phosphor
-  * **CRT** — Retro terminal scanline overlay
-
-### 📻 Software-Defined Radio & SIGINT
-
-* **KiwiSDR Receivers** — 500+ public SDR receivers plotted worldwide with clustered amber markers
-* **Live Radio Tuner** — Click any KiwiSDR node to open an embedded SDR tuner directly in the SIGINT panel
-* **Metadata Display** — Node name, location, antenna type, frequency bands, active users
-* **Meshtastic Mesh Radio** — MQTT-based mesh radio integration with node map, integrated into Mesh Chat (NEW)
-* **APRS Integration** — Amateur radio positioning via APRS-IS TCP feed (NEW)
-* **GPS Jamming Detection** — Real-time analysis of aircraft NAC-P (Navigation Accuracy Category) values
-  * Grid-based aggregation identifies interference zones
-  * Red overlay squares with "GPS JAM XX%" severity labels
-* **Radio Intercept Panel** — Scanner-style UI with OpenMHZ police/fire scanner feeds. Click any system to listen live. Scan mode cycles through active feeds automatically. Eavesdrop-by-click on real emergency communications.
-
-### 📷 Surveillance
-
-* **CCTV Mesh** — 11,000+ live traffic cameras from 13 sources across 6 countries:
-  * 🇬🇧 Transport for London JamCams
-  * 🇺🇸 NYC DOT, Austin TX (TxDOT)
-  * 🇺🇸 California (12 Caltrans districts), Washington State (WSDOT), Georgia DOT, Illinois DOT, Michigan DOT
-  * 🇪🇸 Spain DGT National (20 cities), Madrid City (357 cameras via KML)
-  * 🇸🇬 Singapore LTA
-  * 🌍 Windy Webcams
-* **Feed Rendering** — Automatic detection & rendering of video, MJPEG, HLS, embed, satellite tile, and image feeds
-* **Clustered Map Display** — Green dots cluster with count labels, decluster on zoom
-
-### 🔥 Environmental & Hazard Monitoring
-
-* **NASA FIRMS Fire Hotspots (24h)** — 5,000+ global thermal anomalies from NOAA-20 VIIRS satellite, updated every cycle. Flame-shaped icons color-coded by fire radiative power (FRP): yellow (low), orange, red, dark red (intense). Clustered at low zoom with fire-shaped cluster markers.
-* **Volcanoes** — Smithsonian Global Volcanism Program Holocene volcanoes plotted worldwide (NEW)
-* **Weather Alerts** — Severe weather polygons with urgency/severity indicators (NEW)
-* **Air Quality (PM2.5)** — OpenAQ stations worldwide with real-time particulate matter readings (NEW)
-* **Earthquakes (24h)** — USGS real-time earthquake feed with magnitude-scaled markers
-* **Space Weather Badge** — Live NOAA geomagnetic storm indicator in the bottom status bar. Color-coded Kp index: green (quiet), yellow (active), red (storm G1–G5). Data from SWPC planetary K-index 1-minute feed.
-
-### 🏗️ Infrastructure Monitoring
-
-* **Internet Outage Monitoring** — Regional internet connectivity alerts from Georgia Tech IODA. Grey markers at affected regions with severity percentage. Uses only reliable datasources (BGP routing tables, active ping probing) — no telescope or interpolated data.
-* **Data Center Mapping** — 2,000+ global data centers plotted from a curated dataset. Clustered purple markers with server-rack icons. Click for operator, location, and automatic internet outage cross-referencing by country.
-* **Military Bases** — Global military installation and missile facility database (NEW)
-* **Power Plants** — 35,000+ global power plants from the WRI database (NEW)
-
-### 🌐 Additional Layers & Tools
-
-* **Day/Night Cycle** — Solar terminator overlay showing global daylight/darkness
-* **Global Markets Ticker** — Live financial market indices (minimizable)
-* **Measurement Tool** — Point-to-point distance & bearing measurement on the map
-* **LOCATE Bar** — Search by coordinates (31.8, 34.8) or place name (Tehran, Strait of Hormuz) to fly directly to any location — geocoded via OpenStreetMap Nominatim
-
-![Gaza](https://gitlab.com/bigbodycobain/Shadowbroker/uploads/c55a0c8d49e5e05c6cd094279e6e089b/gaza-screenshot.jpg)
+| ✈️ Commercial Flights | OpenSky Network | ~5,000+ aircraft (free API key) |
+| ✈️ Military Aircraft | ADS-B Exchange | No key required |
+| 🛳️ Ships & Vessels | AIS Stream | Free API key |
+| 🛰️ Satellites | CelesTrak | 2,000+ orbits, no key |
+| 🌋 Earthquakes | USGS | Real-time seismic |
+| ⚔️ Global Conflicts | GDELT Project | Event feed, no key |
+| 📡 Radio Scanners | OpenMHz / KiwiSDR | SIGINT overlay |
+| 🌦️ Weather Radar | RainViewer | Precipitation layer |
+| 📺 CCTV Cameras | 12 public sources | 11,000+ cameras |
+| 📰 News Feeds | 29 curated RSS feeds | Includes Kenya/Africa focus |
+| 📈 Markets | Yahoo Finance | Defense stocks, oil |
+| 🚂 Train Tracking | Amtrak / DigiTraffic | US + European rail |
+| 🔥 Active Fires | NASA VIIRS / FIRMS | Wildfire layer |
+| 🌐 Internet Outages | Georgia Tech IODA | AS-level outages |
+| 🔍 Internet Devices | Shodan (optional) | Your own API key |
+| 🏔️ Volcanoes | Smithsonian GVP | Holocene volcanoes |
+| 💨 Air Quality | OpenAQ | PM2.5 stations |
+| 🎣 Fishing Activity | Global Fishing Watch | Vessel events |
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                      FRONTEND (Next.js)                         │
-│                                                                 │
-│  ┌─────────────┐  ┌──────────┐  ┌───────────┐  ┌────────────┐   │
-│  │ MapLibre GL │  │ NewsFeed │  │  Control  │  │    Mesh    │   │
-│  │  2D WebGL   │  │  SIGINT  │  │  Panels   │  │    Chat    │   │
-│  │ Map Render  │  │  Intel   │  │  Radio    │  │  Terminal  │   │
-│  └──────┬──────┘  └────┬─────┘  └─────┬─────┘  └─────┬──────┘   │
-│         └──────────────┼──────────────┼──────────────┘          │
-│                        │ REST + WebSocket                       │
-├────────────────────────┼────────────────────────────────────────┤
-│                    BACKEND (FastAPI)                            │
-│                        │                                        │
-│  ┌─────────────────────┼─────────────────────────────────────┐  │
-│  │              Data Fetcher (Scheduler)                     │  │
-│  │                                                           │  │
-│  │  ┌───────────┬───────────┬───────────┬───────────┐        │  │
-│  │  │  OpenSky  │ adsb.lol  │ CelesTrak │   USGS    │        │  │
-│  │  │  Flights  │ Military  │   Sats    │  Quakes   │        │  │
-│  │  ├───────────┼───────────┼───────────┼───────────┤        │  │
-│  │  │  AIS WS   │ Carrier   │  GDELT    │ CCTV (13) │        │  │
-│  │  │  Ships    │ Tracker   │ Conflict  │  Cameras  │        │  │
-│  │  ├───────────┼───────────┼───────────┼───────────┤        │  │
-│  │  │ DeepState │   RSS     │  Region   │    GPS    │        │  │
-│  │  │ Frontline │  Intel    │ Dossier   │  Jamming  │        │  │
-│  │  ├───────────┼───────────┼───────────┼───────────┤        │  │
-│  │  │  NASA     │  NOAA     │   IODA    │  KiwiSDR  │        │  │
-│  │  │  FIRMS    │ Space Wx  │  Outages  │  Radios   │        │  │
-│  │  ├───────────┼───────────┼───────────┼───────────┤        │  │
-│  │  │  Shodan   │  Amtrak   │  SatNOGS  │Meshtastic │        │  │
-│  │  │ Devices   │ DigiTraf  │  TinyGS   │   APRS    │        │  │
-│  │  ├───────────┼───────────┼───────────┼───────────┤        │  │
-│  │  │ Volcanoes │ Weather   │  Fishing  │ Mil Bases │        │  │
-│  │  │ Air Qual. │ Alerts    │ Activity  │Pwr Plants │        │  │
-│  │  ├───────────┼───────────┼───────────┼───────────┤        │  │
-│  │  │  Sentinel │  MODIS    │  VIIRS    │  Data     │        │  │
-│  │  │  Hub/STAC │  Terra    │ Nightlts  │  Centers  │        │  │
-│  │  └───────────┴───────────┴───────────┴───────────┘        │  │
-│  └───────────────────────────────────────────────────────────┘  │
-│                                                                 │
-│  ┌───────────────────────────────────────────────────────────┐  │
-│  │              Wormhole / InfoNet Relay                     │  │
-│  │  Gate Personas │ Canonical Signing │ Dead Drop DMs        │  │
-│  └───────────────────────────────────────────────────────────┘  │
-│                                                                 │
-│  ┌───────────────────────────────────────────────────────────┐  │
-│  │           Container Registries (Pre-built Images)         │  │
-│  │                                                           │  │
-│  │  GitLab (primary):                                        │  │
-│  │    registry.gitlab.com/bigbodycobain/shadowbroker/backend │  │
-│  │    registry.gitlab.com/bigbodycobain/shadowbroker/frontend│  │
-│  │                                                           │  │
-│  │  GitHub (mirror):                                         │  │
-│  │    ghcr.io/bigbodycobain/shadowbroker-backend             │  │
-│  │    ghcr.io/bigbodycobain/shadowbroker-frontend            │  │
-│  │                                                           │  │
-│  │  Multi-arch: linux/amd64 + linux/arm64                    │  │
-│  └───────────────────────────────────────────────────────────┘  │
-└─────────────────────────────────────────────────────────────────┘
+frontend/   Next.js 16 (port 5000)
+backend/    FastAPI / Python (port 8000)
 ```
+
+The frontend proxies all `/api/*` requests to the FastAPI backend via a Next.js catch-all route.
+The backend serves data from public APIs with configurable polling intervals.
+News feeds are stored in `backend/config/news_feeds.json` (29 curated feeds, editable via the admin panel).
 
 ---
 
-## 📊 Data Sources & APIs
+## Setup (Replit)
 
-| Source | Data | Update Frequency | API Key Required |
-|---|---|---|---|
-| [OpenSky Network](https://opensky-network.org) | Commercial & private flights | ~60s | Optional (anonymous limited) |
-| [adsb.lol](https://adsb.lol) | Military aircraft | ~60s | No |
-| [aisstream.io](https://aisstream.io) | AIS vessel positions | Real-time WebSocket | **Yes** |
-| [CelesTrak](https://celestrak.org) | Satellite orbital positions (TLE + SGP4) | ~60s | No |
-| [USGS Earthquake](https://earthquake.usgs.gov) | Global seismic events | ~60s | No |
-| [GDELT Project](https://www.gdeltproject.org) | Global conflict events | ~6h | No |
-| [DeepState Map](https://deepstatemap.live) | Ukraine frontline | ~30min | No |
-| [Shodan](https://www.shodan.io) | Internet-connected device search | On-demand | **Yes** |
-| [Amtrak](https://www.amtrak.com) | US train positions | ~60s | No |
-| [DigiTraffic](https://www.digitraffic.fi) | European rail positions | ~60s | No |
-| [Global Fishing Watch](https://globalfishingwatch.org) | Fishing vessel activity events | ~10min | No |
-| Transport for London, NYC DOT, TxDOT | CCTV cameras (UK, US) | ~10min | No |
-| Caltrans, WSDOT, GDOT, IDOT, MDOT | CCTV cameras (5 US states) | ~10min | No |
-| Spain DGT, Madrid City | CCTV cameras (Spain) | ~10min | No |
-| [Singapore LTA](https://datamall.lta.gov.sg) | Singapore traffic cameras | ~10min | **Yes** |
-| [Windy Webcams](https://www.windy.com) | Global webcams | ~10min | No |
-| [SatNOGS](https://satnogs.org) | Amateur satellite ground stations | ~30min | No |
-| [TinyGS](https://tinygs.com) | LoRa satellite ground stations | ~30min | No |
-| [Meshtastic MQTT](https://meshtastic.org) | Mesh radio node positions | Real-time | No |
-| [APRS-IS](https://www.aprs-is.net) | Amateur radio positions | Real-time TCP | No |
-| [KiwiSDR](https://kiwisdr.com) | Public SDR receiver locations | ~30min | No |
-| [OpenMHZ](https://openmhz.com) | Police/fire scanner feeds | Real-time | No |
-| [Smithsonian GVP](https://volcano.si.edu) | Holocene volcanoes worldwide | Static (cached) | No |
-| [OpenAQ](https://openaq.org) | Air quality PM2.5 stations | ~120s | No |
-| NOAA / NWS | Severe weather alerts & polygons | ~120s | No |
-| [WRI Global Power Plant DB](https://datasets.wri.org) | 35,000+ power plants | Static (cached) | No |
-| Military base datasets | Global military installations | Static (cached) | No |
-| [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov) | NOAA-20 VIIRS fire/thermal hotspots | ~120s | No |
-| [NOAA SWPC](https://services.swpc.noaa.gov) | Space weather Kp index & solar events | ~120s | No |
-| [IODA (Georgia Tech)](https://ioda.inetintel.cc.gatech.edu) | Regional internet outage alerts | ~120s | No |
-| [DC Map (GitHub)](https://github.com/Ringmast4r/Data-Center-Map---Global) | Global data center locations | Static (cached 7d) | No |
-| [NASA GIBS](https://gibs.earthdata.nasa.gov) | MODIS Terra daily satellite imagery | Daily (24-48h delay) | No |
-| [Esri World Imagery](https://www.arcgis.com) | High-res satellite basemap | Static (periodically updated) | No |
-| [MS Planetary Computer](https://planetarycomputer.microsoft.com) | Sentinel-2 L2A scenes (right-click) | On-demand | No |
-| [Copernicus CDSE](https://dataspace.copernicus.eu) | Sentinel Hub imagery (Process API) | On-demand | **Yes** (free) |
-| [VIIRS Nightlights](https://eogdata.mines.edu) | Night-time light change detection | Static | No |
-| [RestCountries](https://restcountries.com) | Country profile data | On-demand (cached 24h) | No |
-| [Wikidata SPARQL](https://query.wikidata.org) | Head of state data | On-demand (cached 24h) | No |
-| [Wikipedia API](https://en.wikipedia.org/api) | Location summaries & aircraft images | On-demand (cached) | No |
-| [OSM Nominatim](https://nominatim.openstreetmap.org) | Place name geocoding (LOCATE bar) | On-demand | No |
-| [CARTO Basemaps](https://carto.com) | Dark map tiles | Continuous | No |
+Both workflows are pre-configured:
 
----
-
-## 🚀 Getting Started
-
-### 🐳 Docker Setup (Recommended for Self-Hosting)
-
-The repo includes a `docker-compose.yml` that pulls pre-built images from the GitLab Container Registry.
-
-```bash
-git clone https://gitlab.com/bigbodycobain/Shadowbroker.git
-cd Shadowbroker
-# Add your API keys in a repo-root .env file (optional — see Environment Variables below)
-docker compose pull
-docker compose up -d
-```
-
-Open `http://localhost:3000` to view the dashboard.
-
-> **Deploying publicly or on a LAN?** No configuration needed for most setups.
-> The frontend proxies all API calls through the Next.js server to `BACKEND_URL`,
-> which defaults to `http://backend:8000` (Docker internal networking).
-> Port 8000 does not need to be exposed externally.
->
-> If your backend runs on a **different host or port**, set `BACKEND_URL` at runtime — no rebuild required:
->
-> ```bash
-> # Linux / macOS
-> BACKEND_URL=http://myserver.com:9096 docker-compose up -d
->
-> # Podman (via compose.sh wrapper)
-> BACKEND_URL=http://192.168.1.50:9096 ./compose.sh up -d
->
-> # Windows (PowerShell)
-> $env:BACKEND_URL="http://myserver.com:9096"; docker-compose up -d
->
-> # Or add to a .env file next to docker-compose.yml:
-> # BACKEND_URL=http://myserver.com:9096
-> ```
-
-**Podman users:** Replace `docker compose` with `podman compose`, or use the `compose.sh` wrapper which auto-detects your engine.
-
----
-
-### 🐋 Standalone Deploy (Portainer, Uncloud, NAS, etc.)
-
-No need to clone the repo. Use the pre-built images from the GitLab Container Registry (primary) or GitHub Container Registry (mirror).
-
-Create a `docker-compose.yml` with the following content and deploy it directly — paste it into Portainer's stack editor, `uncloud deploy`, or any Docker host:
-
-```yaml
-## Image registry — uncomment ONE line per service:
-##   GitLab  (primary):  registry.gitlab.com/bigbodycobain/shadowbroker/backend:latest
-##   GitHub  (mirror):   ghcr.io/bigbodycobain/shadowbroker-backend:latest
-
-services:
-  backend:
-    image: registry.gitlab.com/bigbodycobain/shadowbroker/backend:latest
-    # image: ghcr.io/bigbodycobain/shadowbroker-backend:latest
-    container_name: shadowbroker-backend
-    ports:
-      - "8000:8000"
-    environment:
-      - AIS_API_KEY=your_aisstream_key          # Required — get one free at aisstream.io
-      - OPENSKY_CLIENT_ID=                       # Optional — higher flight data rate limits
-      - OPENSKY_CLIENT_SECRET=                   # Optional — paired with Client ID above
-      - LTA_ACCOUNT_KEY=                         # Optional — Singapore CCTV cameras
-      - SHODAN_API_KEY=                          # Optional — Shodan device search overlay
-      - SH_CLIENT_ID=                            # Optional — Sentinel Hub satellite imagery
-      - SH_CLIENT_SECRET=                        # Optional — paired with Sentinel Hub ID
-      - CORS_ORIGINS=                            # Optional — comma-separated allowed origins
-    volumes:
-      - backend_data:/app/data
-    restart: unless-stopped
-
-  frontend:
-    image: registry.gitlab.com/bigbodycobain/shadowbroker/frontend:latest
-    # image: ghcr.io/bigbodycobain/shadowbroker-frontend:latest
-    container_name: shadowbroker-frontend
-    ports:
-      - "3000:3000"
-    environment:
-      - BACKEND_URL=http://backend:8000   # Docker internal networking — no rebuild needed
-    depends_on:
-      - backend
-    restart: unless-stopped
-
-volumes:
-  backend_data:
-```
-
-> **How it works:** The frontend container proxies all `/api/*` requests through the Next.js server to `BACKEND_URL` using Docker's internal networking. The browser only ever talks to port 3000 — port 8000 does not need to be exposed externally.
->
-> `BACKEND_URL` is a plain runtime environment variable (not a build-time `NEXT_PUBLIC_*`), so you can change it in Portainer, Uncloud, or any compose editor without rebuilding the image. Set it to the address where your backend is reachable from inside the Docker network (e.g. `http://backend:8000`, `http://192.168.1.50:8000`).
-
----
-
-### 📦 Quick Start (No Code Required)
-
-If you just want to run the dashboard without dealing with terminal commands:
-
-1. Go to the **[Releases](../../releases)** tab on the right side of this repo page.
-2. Download the latest `.zip` file from the release.
-3. Extract the folder to your computer.
-4. **Windows:** Double-click `start.bat`.
-   **Mac/Linux:** Open terminal, type `chmod +x start.sh`, `dos2unix start.sh`, and run `./start.sh`.
-5. It will automatically install everything and launch the dashboard!
-
-Local launcher notes:
-
-- `start.bat` / `start.sh` run the app without Docker — they install dependencies and start both servers directly.
-- If Wormhole identity or DM contact endpoints fail after an upgrade, check the `docs/mesh/` folder for troubleshooting.
-
----
-
-### 💻 Developer Setup
-
-If you want to modify the code or run from source:
-
-#### Prerequisites
-
-* **Node.js** 18+ and **npm** — [nodejs.org](https://nodejs.org/)
-* **Python** 3.10, 3.11, or 3.12 with `pip` — [python.org](https://www.python.org/downloads/) (**check "Add to PATH"** during install)
-  * ⚠️ Python 3.13+ may have compatibility issues with some dependencies. **3.11 or 3.12 is recommended.**
-* API keys for: `aisstream.io` (required), and optionally `opensky-network.org` (OAuth2), `lta.gov.sg`
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://gitlab.com/bigbodycobain/Shadowbroker.git
-cd shadowbroker/live-risk-dashboard
-
-# Backend setup
-cd backend
-python -m venv venv
-venv\Scripts\activate        # Windows
-# source venv/bin/activate   # macOS/Linux
-pip install -r requirements.txt   # includes pystac-client for Sentinel-2
-
-# Optional helper scripts (creates venv + installs dev deps)
-# Windows PowerShell
-# .\scripts\setup-venv.ps1
-# macOS/Linux
-# ./scripts/setup-venv.sh
-
-# Optional env check (prints warnings for missing keys)
-# Windows PowerShell
-# .\scripts\check-env.ps1
-# macOS/Linux
-# ./scripts/check-env.sh
-
-# Create .env with your API keys
-echo "AIS_API_KEY=your_aisstream_key" >> .env
-echo "OPENSKY_CLIENT_ID=your_opensky_client_id" >> .env
-echo "OPENSKY_CLIENT_SECRET=your_opensky_secret" >> .env
-
-# Frontend setup
-cd ../frontend
-npm install
-```
-
-### Running
-
-```bash
-# From the frontend directory — starts both frontend & backend concurrently
-npm run dev
-```
-
-This starts:
-
-* **Next.js** frontend on `http://localhost:3000`
-* **FastAPI** backend on `http://localhost:8000`
-
-### Pre-commit (Optional)
-
-If you use pre-commit, install hooks once from repo root:
-
-```bash
-pre-commit install
-```
-
-### Local AIS Receiver (Optional)
-
-You can feed your own AIS ship data into ShadowBroker using an RTL-SDR dongle and [AIS-catcher](https://github.com/jvde-github/AIS-catcher), an open-source AIS decoder. This gives you real-time coverage of vessels in your local area — no API key needed.
-
-1. Plug in an RTL-SDR dongle
-2. Install AIS-catcher ([releases](https://github.com/jvde-github/AIS-catcher/releases)) or use the Docker image:
-   ```bash
-   docker run -d --device /dev/bus/usb \
-     ghcr.io/jvde-github/ais-catcher -H http://host.docker.internal:4000/api/ais/feed interval 10
-   ```
-3. Or run natively:
-   ```bash
-   AIS-catcher -H http://localhost:4000/api/ais/feed interval 10
-   ```
-
-AIS-catcher decodes VHF radio signals on 161.975 MHz and 162.025 MHz and POSTs decoded vessel data to ShadowBroker every 10 seconds. Ships detected by your SDR antenna appear alongside the global AIS stream.
-
-**Docker (ARM/Raspberry Pi):** See [docker-shipfeeder](https://github.com/sdr-enthusiasts/docker-shipfeeder) for a production-ready Docker image optimized for ARM.
-
-**Note:** AIS range depends on your antenna — typically 20-40 nautical miles with a basic setup, 60+ nm with a marine VHF antenna at elevation.
-
----
-
-## 🎛️ Data Layers
-
-All 37 layers are independently toggleable from the left panel:
-
-| Layer | Default | Description |
+| Workflow | Command | Port |
 |---|---|---|
-| Commercial Flights | ✅ ON | Airlines, cargo, GA aircraft |
-| Private Flights | ✅ ON | Non-commercial private aircraft |
-| Private Jets | ✅ ON | High-value bizjets with owner data |
-| Military Flights | ✅ ON | Military & government aircraft |
-| Tracked Aircraft | ✅ ON | Special interest watch list |
-| GPS Jamming | ✅ ON | NAC-P degradation zones |
-| Carriers / Mil / Cargo | ✅ ON | Navy carriers, cargo ships, tankers |
-| Civilian Vessels | ✅ ON | Yachts, fishing, recreational |
-| Cruise / Passenger | ✅ ON | Cruise ships and ferries |
-| Tracked Yachts | ✅ ON | Billionaire & oligarch superyachts |
-| Fishing Activity | ✅ ON | Global Fishing Watch vessel events |
-| Trains | ✅ ON | Amtrak + European rail positions |
-| Satellites | ✅ ON | Orbital assets by mission type |
-| SatNOGS | ✅ ON | Amateur satellite ground stations |
-| TinyGS | ✅ ON | LoRa satellite ground stations |
-| Earthquakes (24h) | ✅ ON | USGS seismic events |
-| Fire Hotspots (24h) | ✅ ON | NASA FIRMS VIIRS thermal anomalies |
-| Volcanoes | ✅ ON | Smithsonian Holocene volcanoes |
-| Weather Alerts | ✅ ON | Severe weather polygons |
-| Air Quality (PM2.5) | ✅ ON | OpenAQ stations worldwide |
-| Ukraine Frontline | ✅ ON | Live warfront positions |
-| Ukraine Air Alerts | ✅ ON | Regional air raid alerts |
-| Global Incidents | ✅ ON | GDELT conflict events |
-| CCTV Mesh | ✅ ON | 11,000+ cameras across 13 sources, 6 countries |
-| Internet Outages | ✅ ON | IODA regional connectivity alerts |
-| Data Centers | ✅ ON | Global data center locations (2,000+) |
-| Military Bases | ✅ ON | Global military installations |
-| KiwiSDR Receivers | ✅ ON | Public SDR radio receivers |
-| Meshtastic Nodes | ✅ ON | Mesh radio node positions |
-| APRS | ✅ ON | Amateur radio positioning |
-| Scanners | ✅ ON | Police/fire scanner feeds |
-| Day / Night Cycle | ✅ ON | Solar terminator overlay |
-| MODIS Terra (Daily) | ❌ OFF | NASA GIBS daily satellite imagery |
-| High-Res Satellite | ❌ OFF | Esri sub-meter satellite imagery |
-| Sentinel Hub | ❌ OFF | Copernicus CDSE Process API |
-| VIIRS Nightlights | ❌ OFF | Night-time light change detection |
-| Power Plants | ❌ OFF | 35,000+ global power plants |
-| Shodan Overlay | ❌ OFF | Internet device search results |
+| `Start application` | `cd frontend && npm run dev` | 5000 (webview) |
+| `Backend API` | `cd backend && uv run uvicorn main:app --host 0.0.0.0 --port 8000` | 8000 (console) |
 
----
+### Required Environment Variables
 
-## 🔧 Performance
-
-The platform is optimized for handling massive real-time datasets:
-
-* **Gzip Compression** — API payloads compressed ~92% (11.6 MB → 915 KB)
-* **ETag Caching** — `304 Not Modified` responses skip redundant JSON parsing
-* **Viewport Culling** — Only features within the visible map bounds (+20% buffer) are rendered
-* **Imperative Map Updates** — High-volume layers (flights, satellites, fires) bypass React reconciliation via direct `setData()` calls
-* **Clustered Rendering** — Ships, CCTV, earthquakes, and data centers use MapLibre clustering to reduce feature count
-* **Debounced Viewport Updates** — 300ms debounce prevents GeoJSON rebuild thrash during pan/zoom; 2s debounce on dense layers (satellites, fires)
-* **Position Interpolation** — Smooth 10s tick animation between data refreshes
-* **React.memo** — Heavy components wrapped to prevent unnecessary re-renders
-* **Coordinate Precision** — Lat/lng rounded to 5 decimals (~1m) to reduce JSON size
-
----
-
-## 📁 Project Structure
-
-```
-live-risk-dashboard/
-├── backend/
-│   ├── main.py                     # FastAPI app, middleware, API routes (~4,000 lines)
-│   ├── cctv.db                     # SQLite CCTV camera database (auto-generated)
-│   ├── config/
-│   │   └── news_feeds.json         # User-customizable RSS feed list
-│   ├── services/
-│   │   ├── data_fetcher.py         # Core scheduler — orchestrates all data sources
-│   │   ├── ais_stream.py           # AIS WebSocket client (25K+ vessels)
-│   │   ├── carrier_tracker.py      # OSINT carrier position estimator (GDELT news scraping)
-│   │   ├── cctv_pipeline.py        # 13-source CCTV camera ingestion pipeline
-│   │   ├── geopolitics.py          # GDELT + Ukraine frontline + air alerts
-│   │   ├── region_dossier.py       # Right-click country/city intelligence
-│   │   ├── radio_intercept.py      # Police scanner feeds + OpenMHZ
-│   │   ├── kiwisdr_fetcher.py      # KiwiSDR receiver scraper
-│   │   ├── sentinel_search.py      # Sentinel-2 STAC imagery search
-│   │   ├── shodan_connector.py     # Shodan device search connector
-│   │   ├── sigint_bridge.py        # APRS-IS TCP bridge
-│   │   ├── network_utils.py        # HTTP client with curl fallback
-│   │   ├── api_settings.py         # API key management
-│   │   ├── news_feed_config.py     # RSS feed config manager
-│   │   ├── fetchers/
-│   │   │   ├── flights.py          # OpenSky, adsb.lol, GPS jamming, holding patterns
-│   │   │   ├── geo.py              # AIS vessels, carriers, GDELT, fishing activity
-│   │   │   ├── satellites.py       # CelesTrak TLE + SGP4 propagation
-│   │   │   ├── earth_observation.py # Quakes, fires, volcanoes, air quality, weather
-│   │   │   ├── infrastructure.py   # Data centers, power plants, military bases
-│   │   │   ├── trains.py           # Amtrak + DigiTraffic European rail
-│   │   │   ├── sigint.py           # SatNOGS, TinyGS, APRS, Meshtastic
-│   │   │   ├── meshtastic_map.py   # Meshtastic MQTT + map node aggregation
-│   │   │   ├── military.py         # Military aircraft classification
-│   │   │   ├── news.py             # RSS intelligence feed aggregation
-│   │   │   ├── financial.py        # Global markets data
-│   │   │   └── ukraine_alerts.py   # Ukraine air raid alerts
-│   │   └── mesh/                   # InfoNet / Wormhole protocol stack
-│   │       ├── mesh_protocol.py    # Core mesh protocol + routing
-│   │       ├── mesh_crypto.py      # Ed25519, X25519, AESGCM primitives
-│   │       ├── mesh_hashchain.py   # Hash chain commitment system (~1,400 lines)
-│   │       ├── mesh_router.py      # Multi-transport router (APRS, Meshtastic, WS)
-│   │       ├── mesh_wormhole_persona.py  # Gate persona identity management
-│   │       ├── mesh_wormhole_dead_drop.py # Dead Drop token-based DM mailbox
-│   │       ├── mesh_wormhole_ratchet.py   # Double-ratchet DM scaffolding
-│   │       ├── mesh_wormhole_gate_keys.py # Gate key management + rotation
-│   │       ├── mesh_wormhole_seal.py      # Message sealing + unsealing
-│   │       ├── mesh_merkle.py      # Merkle tree proofs for data commitment
-│   │       ├── mesh_reputation.py  # Node reputation scoring
-│   │       ├── mesh_oracle.py      # Oracle consensus protocol
-│   │       └── mesh_secure_storage.py # Secure credential storage
-│
-├── frontend/
-│   ├── src/
-│   │   ├── app/
-│   │   │   └── page.tsx            # Main dashboard — state, polling, layout
-│   │   └── components/
-│   │       ├── MaplibreViewer.tsx   # Core map — all GeoJSON layers
-│   │       ├── MeshChat.tsx        # InfoNet / Mesh / Dead Drop chat panel
-│   │       ├── MeshTerminal.tsx    # Draggable CLI terminal
-│   │       ├── NewsFeed.tsx        # SIGINT feed + entity detail panels
-│   │       ├── WorldviewLeftPanel.tsx   # Data layer toggles (35+ layers)
-│   │       ├── WorldviewRightPanel.tsx  # Search + filter sidebar
-│   │       ├── AdvancedFilterModal.tsx  # Airport/country/owner filtering
-│   │       ├── MapLegend.tsx       # Dynamic legend with all icons
-│   │       ├── MarketsPanel.tsx    # Global financial markets ticker
-│   │       ├── RadioInterceptPanel.tsx # Scanner-style radio panel
-│   │       ├── FindLocateBar.tsx   # Search/locate bar
-│   │       ├── ChangelogModal.tsx  # Version changelog popup (auto-shows on upgrade)
-│   │       ├── SettingsPanel.tsx   # API Keys + News Feed + Shodan config
-│   │       ├── ScaleBar.tsx        # Map scale indicator
-│   │       └── ErrorBoundary.tsx   # Crash recovery wrapper
-│   └── package.json
-```
-
----
-
-## 🔑 Environment Variables
-
-### Backend (`backend/.env`)
-
-```env
-# Required
-AIS_API_KEY=your_aisstream_key                # Maritime vessel tracking (aisstream.io)
-
-# Optional (enhances data quality)
-OPENSKY_CLIENT_ID=your_opensky_client_id      # OAuth2 — higher rate limits for flight data
-OPENSKY_CLIENT_SECRET=your_opensky_secret     # OAuth2 — paired with Client ID above
-LTA_ACCOUNT_KEY=your_lta_key                  # Singapore CCTV cameras
-SHODAN_API_KEY=your_shodan_key                # Shodan device search overlay
-SH_CLIENT_ID=your_sentinel_hub_id             # Copernicus CDSE Sentinel Hub imagery
-SH_CLIENT_SECRET=your_sentinel_hub_secret     # Paired with Sentinel Hub Client ID
-```
-
-### Frontend
-
-| Variable | Where to set | Purpose |
+| Variable | Required | Purpose |
 |---|---|---|
-| `BACKEND_URL` | `environment` in `docker-compose.yml`, or shell env | URL the Next.js server uses to proxy API calls to the backend. Defaults to `http://backend:8000`. **Runtime variable — no rebuild needed.** |
+| `ADMIN_KEY` | Yes (16+ chars) | Admin session authentication for managing news feeds |
 
-**How it works:** The frontend proxies all `/api/*` requests through the Next.js server to `BACKEND_URL` using Docker's internal networking. Browsers only talk to port 3000; port 8000 never needs to be exposed externally. For local dev without Docker, `BACKEND_URL` defaults to `http://localhost:8000`.
+Set `ADMIN_KEY` in Replit Secrets before starting.
 
----
+### Optional API Keys (set in the Settings panel inside the app)
 
-## 🤝 Contributors
+| Key | Source | Required for |
+|---|---|---|
+| OpenSky Client ID + Secret | [opensky-network.org](https://opensky-network.org) | Commercial/private flight tracking |
+| AIS Stream API Key | [aisstream.io](https://aisstream.io) | Live ship/vessel tracking |
+| Shodan API Key | [shodan.io](https://shodan.io) | Internet device search overlay |
+| Sentinel Hub OAuth | [dataspace.copernicus.eu](https://dataspace.copernicus.eu) | Satellite imagery |
 
-ShadowBroker is built in the open. These people shipped real code:
-
-| Who | What | PR |
-|-----|------|----|
-| [@wa1id](https://github.com/wa1id) | CCTV ingestion fix — threaded SQLite, persistent DB, startup hydration, cluster clickability | #92 |
-| [@AlborzNazari](https://github.com/AlborzNazari) | Spain DGT + Madrid CCTV sources, STIX 2.1 threat intel export | #91 |
-| [@adust09](https://github.com/adust09) | Power plants layer, East Asia intel coverage (JSDF bases, ICAO enrichment, Taiwan news, military classification) | #71, #72, #76, #77, #87 |
-| [@Xpirix](https://github.com/Xpirix) | LocateBar style and interaction improvements | #78 |
-| [@imqdcr](https://github.com/imqdcr) | Ship toggle split (4 categories) + stable MMSI/callsign entity IDs | — |
-| [@csysp](https://github.com/csysp) | Dismissible threat alerts + stable entity IDs for GDELT & News | #48, #63 |
-| [@suranyami](https://github.com/suranyami) | Parallel multi-arch Docker builds (11min → 3min) + runtime BACKEND_URL fix | #35, #44 |
-| [@chr0n1x](https://github.com/chr0n1x) | Kubernetes / Helm chart architecture for HA deployments | — |
+All API keys are stored in **browser-only local storage** and never transmitted to OPENDELTA servers.
 
 ---
 
-## ⚠️ Disclaimer
+## InfoNet — Experimental Decentralized Mesh
 
-This tool is built entirely on publicly available, open-source intelligence (OSINT) data. No classified, restricted, or non-public data is used. Carrier positions are estimates based on public reporting. The military-themed UI is purely aesthetic.
+OPENDELTA includes an experimental decentralized message relay (InfoNet) built on a Wormhole relay layer.
+
+> **This is an open testnet, not a privacy tool.** Messages are obfuscated but **not end-to-end encrypted**. Do not transmit anything sensitive. Treat all channels as open and public.
+
+| Channel | Privacy Status |
+|---|---|
+| Meshtastic / APRS | PUBLIC — RF transmissions are public by design |
+| InfoNet Gate Chat | OBFUSCATED — not E2E encrypted |
+| Dead Drop DMs | Strongest current lane — not yet confidently private |
 
 ---
 
-## 📜 License
+## Original ShadowBroker Feature Set
 
-This project is for educational and personal research purposes. See individual API provider terms of service for data usage restrictions.
+This deployment preserves all original capabilities from ShadowBroker v0.9.6, including:
+
+- **35+ toggleable data layers** across aviation, maritime, space, conflict, environment, infrastructure, and SIGINT
+- **5 visual modes:** DEFAULT, SATELLITE, FLIR (thermal), NVG (night vision), CRT (retro terminal)
+- **Right-click region dossier** — country profile, head of state, Wikipedia summary, Sentinel-2 satellite photo at 10m resolution
+- **Carrier Strike Group tracker** — all 11 US Navy carriers with OSINT-estimated positions
+- **GPS jamming detection** — real-time grid analysis of aircraft NAC-P values
+- **11,000+ CCTV cameras** across 6 countries
+- **Mesh Terminal CLI** — type `help` inside the terminal for commands
+- **LOCATE bar** — search by coordinates or place name to fly to any location
+- **Global Markets ticker** — live financial indices
+
+For full feature documentation, see the original project: [gitlab.com/bigbodycobain/shadowbroker](https://gitlab.com/bigbodycobain)
 
 ---
 
-<p align="center">
-  <sub>Built with ☕ and too many API calls</sub>
-</p>
+## Data Sources & Attribution
+
+OPENDELTA aggregates publicly available data from these providers. All rights remain with the original data owners:
+
+- **ADS-B Exchange** — [adsbexchange.com](https://adsbexchange.com)
+- **OpenSky Network** — [opensky-network.org](https://opensky-network.org)
+- **AIS Stream** — [aisstream.io](https://aisstream.io)
+- **CelesTrak** — [celestrak.org](https://celestrak.org)
+- **USGS Earthquake Hazards** — [earthquake.usgs.gov](https://earthquake.usgs.gov)
+- **GDELT Project** — [gdeltproject.org](https://gdeltproject.org)
+- **OpenMHz / KiwiSDR** — [openmhz.com](https://openmhz.com)
+- **RainViewer** — [rainviewer.com](https://rainviewer.com)
+- **NASA VIIRS / FIRMS** — [firms.modaps.eosdis.nasa.gov](https://firms.modaps.eosdis.nasa.gov)
+- **Global Fishing Watch** — [globalfishingwatch.org](https://globalfishingwatch.org)
+- **Georgia Tech IODA** — Internet outage monitoring
+- **Yahoo Finance** — Market data
+- **Nominatim / OpenStreetMap** — Reverse geocoding
+- **SatNOGS** — Ground station network
+- **Meshtastic / APRS-IS** — Mesh radio positioning
+- **Smithsonian Global Volcanism Program** — Volcano data
+- **OpenAQ** — Air quality data
+- **29 curated RSS news feeds** — Including Nation Africa, Capital FM, KBC, BBC, Al Jazeera, Reuters, AP, DW, and more
+
+---
+
+## License
+
+This project is a fork of ShadowBroker by [@bigbodycobain](https://gitlab.com/bigbodycobain). Refer to the original repository for licensing terms.
+
+---
+
+*Maintained by: jimmysipenji@gmail.com*
